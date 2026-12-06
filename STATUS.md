@@ -20,8 +20,10 @@ SALESDB's root-full COPY. DECISIONS 6.15 has the list.
   6.16, the user's yes, 2026-11-25). Before, `UNAME` ignored GETLN80's
   carry, so ESC at "DELETE a file" destroyed the file. Fixed in both
   builds and tested on both 800K disks. It is not on COBOL32.po yet.
-- **`cobol/src/UTILD.S` is 23,775 bytes**, close to Merlin 8's PUT
-  limit. The next thing added to Utilities should go in a new PUT file.
+- **`cobol/src/UTILD.S` was split** (DECISIONS 6.24, 2026-12-05): utility 8
+  is in `UTILP.S` now, and UTILD.S is about 20K. COBOL's six data-loss fixes
+  (its 8.27) are in this build too, tested under COBOL.OS and on
+  `COBOL800OS.po`.
 - **800K disks:** `tools/emu/mk800.ps1` makes `COBOL800PD.po` and
   `COBOL800OS.po` from the current builds (6.14). Both were tested in
   the hard-disk slot, but not booted from a 3.5-inch drive.

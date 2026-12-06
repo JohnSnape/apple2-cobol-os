@@ -927,3 +927,46 @@ ran; a program typed in EDIT saved and compiled; the designers, VIEW, Utilities
 and the file browser opened; and it started again afterwards. The disk before
 this is `COBOL800OS-before-crtstatus-2026-12-03.po`. The 32 MB `COBOLOS.po`
 is unchanged.
+
+### 6.24 Six ways to lose data, closed in this build too **(user)**
+
+Carried from COBOL's DECISIONS 8.27 (2026-12-05) at the user's word ("apply
+the same fixes to COBOL.OS"). EDITCMD, EDITIO, FORMATD, QRYIO, RECMAN, VMCORE,
+VMLOOP and VMTAIL took COBOL's patch as it was. LIB, EDIT, FORMAT, QUERY and
+VM now assemble byte for byte the same as the ProDOS build's, so what was
+tested there holds for them here.
+
+UTILD's COPY fix was ported by hand, because this build's Utilities already
+had a code of its own: `$FF` from `UBOOTB` with `That is the system disk: use
+another`. The same-file code is `UESAME`, `$FE`, with `USAMF`, `That is the
+same file - nothing done`. The kernel answers a second OPEN of a writable
+file with `$50`, as ProDOS 8 does (KFILE `KOP1`), so the test works the same
+way. COBOL's other UTILD change, the turnkey disk made onto `/COBOL`, needed
+nothing here: `UTURN` already runs `UBOOTB` before any file and refuses the
+system's own disk.
+
+**UTILD.S was split.** It was 23,994 bytes, at the edge of Merlin 8's 24K
+PUT file. Utility 8 (`UPFX`) and `SVSET` moved, unchanged and in the same
+order, to a new `UTILP.S`, which `UTIL.S` PUTs straight after `UTILD`; the
+object was byte for byte the same before the fix went in. UTILD.S is now
+about 20K. `tools/check.js` lists UTILP.S with UTIL.
+
+`UESAME EQU $FE` sits above `URESULT`, its first use: an EQU used before its
+line is refused by Merlin 8. `fwdref.js` found that COBOL's own 8.27 had it
+the other way round; COBOL's copy was moved the same way, with an identical
+object.
+
+**Tested in AppleWin under COBOL.OS** (a copy of `COBOL800OS.po` with this
+build): key 16,385 of 1,024-byte records refused with 23, record 1 still
+`FIRST`, `BIG.DAT` one record long; a program that wrote three records and
+stopped on `Subscript out of range` left all three, read back by the next;
+COPY onto itself by the same name, by `/COBOL/...` and by `0/...` refused, and
+a normal COPY made a whole file; the turnkey copier still refuses `/COBOL`.
+**Not tested:** FORMAT's delete and QUERY's reopen here (same objects as the
+tested ProDOS build), EDIT's disk-fault path (cannot be caused in the
+emulator), a real machine and a Merlin 8 build.
+
+**On `COBOL800OS.po` since 2026-12-05.** All eleven system files went on with
+`putcobol.ps1`; a second copy booted and refused a COPY of `COBOL.SETTINGS`
+onto `0/COBOL.SETTINGS`. The disk before is
+`COBOL800OS-before-dataloss-2026-12-05.po`. The 32 MB `COBOLOS.po` is unchanged.
