@@ -19,6 +19,17 @@ rest of the language card left free.
 The code is new. It was written from the published description of the ProDOS
 disk format and calls, not from ProDOS's code.
 
+## Disk image
+
+A disk image is available on the
+[Releases](https://github.com/JohnSnape/cobol-os/releases) page, but there is
+no guarantee that it is stable or that it works. It has been tested only in
+AppleWin. Keep copies of any programs and data you care about.
+
+`COBOL-SYSTEM-COBOLOS-800K.po` is an 800K volume that boots COBOL.OS and
+starts COBOL SYSTEM. There is no ProDOS on it. Like the kernel, it needs a
+SmartPort device: boot it from a 3.5" drive or a hard-disk slot, not a Disk II.
+
 ## What it does
 
 ### The ProDOS calls it handles
@@ -175,7 +186,8 @@ folders they use at the top. Change those to your own.
 | [`STATUS.md`](../STATUS.md) | Where it stands, and the build and test commands |
 
 These documents also cover the build of COBOL SYSTEM that runs on this kernel
-(their stage 4). That build isn't part of this repository.
+(their stage 4). That build's source isn't part of this repository; the
+[disk image](#disk-image) carries it ready to run.
 
 ## Licence
 
